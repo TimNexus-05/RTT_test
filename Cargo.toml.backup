@@ -1,0 +1,25 @@
+[package]
+name = "rtt_test"  # Changed to snake_case to fix the warning
+version = "0.1.0"
+edition = "2021"
+
+# Remove any [[bin]] section - let Cargo auto-detect
+# Remove [lib] section unless you need it
+
+[dependencies]
+esp-bootloader-esp-idf = { version = "0.2.0", features = ["esp32c3"] }
+esp-hal = { version = "=1.0.0-rc.0", features = ["esp32c3", "unstable"] }
+critical-section = "1.2.0"
+esp-println = { version = "0.10.0", default-features = false, features = ["esp32c3"] }
+
+[profile.dev]
+opt-level = "s"
+
+[profile.release]
+codegen-units = 1
+debug = 2
+debug-assertions = false
+incremental = false
+lto = 'fat'
+opt-level = 's'
+overflow-checks = false
