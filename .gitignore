@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 /target
 /build
 /.vscode
@@ -5,4 +6,3 @@
 *.log
 sdkconfig
 sdkconfig.old
-
