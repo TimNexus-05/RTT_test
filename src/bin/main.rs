@@ -8,6 +8,7 @@ use esp_hal::{
     Config,
 };
 use esp_println::println;
+use rtt_target::{rprintln, rtt_init_print};
 
 #[panic_handler]
 fn panic(_info: &core::panic::PanicInfo) -> ! {
@@ -20,19 +21,20 @@ esp_bootloader_esp_idf::esp_app_desc!();
 #[main]
 fn main() -> ! {
     esp_println::logger::init_logger_from_env();
+    rtt_init_print!();
     
     let config = Config::default().with_cpu_clock(CpuClock::max());
-    let peripherals = esp_hal::init(config);
+    let _peripherals = esp_hal::init(config);
 
     println!("=== RTT TEST START ===");
-    println!("ESP32-C3 initialized successfully");
-    println!("Testing UART output...");
+    rprintln!("ESP32-C3 initialized successfully");
+    rprintln!("Testing RTT output...");
     
     let mut counter = 0;
     
     loop {
         counter += 1;
-        println!("Counter: {}", counter);
+        rprintln!("Counter: {}", counter);
         
         // Simple delay using Instant
         let start = Instant::now();
